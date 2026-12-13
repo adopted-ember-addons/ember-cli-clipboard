@@ -1,6 +1,5 @@
 import ClipboardJS from 'clipboard';
 import { modifier } from 'ember-modifier';
-import { isBlank } from '@ember/utils';
 import { guidFor } from '@ember/object/internals';
 
 const CLIPBOARD_EVENTS = ['success', 'error'];
@@ -91,14 +90,17 @@ const clipboardModifier = modifier<ClipboardModifierSignature>(
 
     element.setAttribute('data-clipboard-action', action);
 
-    if (typeof text === 'string' && !isBlank(text)) {
+    const hasText = typeof text === 'string' && text.trim() !== '';
+    const hasTarget = typeof target === 'string' && target.trim() !== '';
+
+    if (hasText) {
       element.setAttribute('data-clipboard-text', text);
     }
-    if (typeof target === 'string' && !isBlank(target)) {
+    if (hasTarget) {
       element.setAttribute('data-clipboard-target', target);
     }
 
-    if (isBlank(element.dataset['clipboardId'])) {
+    if (!element.dataset['clipboardId']?.trim()) {
       element.setAttribute('data-clipboard-id', guidFor(element));
     }
 
@@ -132,7 +134,17 @@ const clipboardModifier = modifier<ClipboardModifierSignature>(
       });
     });
 
-    return () => clipboard.destroy();
+    return () => {
+      clipboard.destroy();
+
+      // This also runs before an update, so a cleared value isn't copied again.
+      if (hasText) {
+        element.removeAttribute('data-clipboard-text');
+      }
+      if (hasTarget) {
+        element.removeAttribute('data-clipboard-target');
+      }
+    };
   },
 );
 
