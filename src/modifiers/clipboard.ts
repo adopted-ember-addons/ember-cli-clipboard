@@ -1,6 +1,5 @@
 import ClipboardJS from 'clipboard';
 import { modifier } from 'ember-modifier';
-import { isBlank } from '@ember/utils';
 import { guidFor } from '@ember/object/internals';
 
 const CLIPBOARD_EVENTS = ['success', 'error'];
@@ -91,14 +90,14 @@ const clipboardModifier = modifier<ClipboardModifierSignature>(
 
     element.setAttribute('data-clipboard-action', action);
 
-    if (typeof text === 'string' && !isBlank(text)) {
+    if (typeof text === 'string' && text.trim()) {
       element.setAttribute('data-clipboard-text', text);
     }
-    if (typeof target === 'string' && !isBlank(target)) {
+    if (typeof target === 'string' && target.trim()) {
       element.setAttribute('data-clipboard-target', target);
     }
 
-    if (isBlank(element.dataset['clipboardId'])) {
+    if (!element.dataset['clipboardId']?.trim()) {
       element.setAttribute('data-clipboard-id', guidFor(element));
     }
 

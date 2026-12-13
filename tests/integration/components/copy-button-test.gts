@@ -3,7 +3,7 @@ import { setupRenderingTest } from 'ember-qunit';
 import { render, click, rerender } from '@ember/test-helpers';
 import { tracked } from '@glimmer/tracking';
 
-import { CopyButton } from '#src/index.ts';
+import { clipboard, CopyButton } from '#src/index.ts';
 
 import type ClipboardJS from 'clipboard';
 
@@ -308,6 +308,29 @@ module('Integration | Component | copy button', function (hooks) {
     assert
       .dom(btn)
       .hasAttribute('type', 'reset', 'button type is set by `type` attribute');
+  });
+
+  test('blank text and target are ignored', async function (assert) {
+    await render(
+      <template>
+        <CopyButton @text=" " @target="">
+          Click To Copy
+        </CopyButton>
+      </template>,
+    );
+
+    assert.dom('.copy-btn').doesNotHaveAttribute('data-clipboard-text');
+    assert.dom('.copy-btn').doesNotHaveAttribute('data-clipboard-target');
+  });
+
+  test('modifier gives a plain button an id', async function (assert) {
+    await render(
+      <template>
+        <button type="button" {{clipboard text="text"}}>Click To Copy</button>
+      </template>,
+    );
+
+    assert.dom('button').hasAttribute('data-clipboard-id', /.+/);
   });
 
   test('dynamic text', async function (assert) {
