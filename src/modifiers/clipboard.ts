@@ -90,10 +90,13 @@ const clipboardModifier = modifier<ClipboardModifierSignature>(
 
     element.setAttribute('data-clipboard-action', action);
 
-    if (typeof text === 'string' && text.trim()) {
+    const hasText = typeof text === 'string' && text.trim() !== '';
+    const hasTarget = typeof target === 'string' && target.trim() !== '';
+
+    if (hasText) {
       element.setAttribute('data-clipboard-text', text);
     }
-    if (typeof target === 'string' && target.trim()) {
+    if (hasTarget) {
       element.setAttribute('data-clipboard-target', target);
     }
 
@@ -131,7 +134,17 @@ const clipboardModifier = modifier<ClipboardModifierSignature>(
       });
     });
 
-    return () => clipboard.destroy();
+    return () => {
+      clipboard.destroy();
+
+      // This also runs before an update, so a cleared value isn't copied again.
+      if (hasText) {
+        element.removeAttribute('data-clipboard-text');
+      }
+      if (hasTarget) {
+        element.removeAttribute('data-clipboard-target');
+      }
+    };
   },
 );
 

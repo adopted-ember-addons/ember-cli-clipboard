@@ -10,6 +10,8 @@ import type ClipboardJS from 'clipboard';
 class State {
   @tracked enabled = false;
   @tracked text?: string | ((trigger: Element) => string);
+  @tracked target?: string;
+  @tracked action?: 'copy' | 'cut';
   callback?: (event: ClipboardJS.Event) => void;
 }
 
@@ -331,6 +333,95 @@ module('Integration | Component | copy button', function (hooks) {
     );
 
     assert.dom('button').hasAttribute('data-clipboard-id', /.+/);
+  });
+
+  test('cleared text is not copied', async function (assert) {
+    const state = new State();
+    state.text = 'old text';
+
+    const onSuccess = (event: ClipboardJS.Event) => {
+      assert.step(`copied ${event.text}`);
+    };
+    const onError = () => {
+      assert.step('nothing to copy');
+    };
+
+    await render(
+      <template>
+        <CopyButton
+          @text={{state.text}}
+          @onSuccess={{onSuccess}}
+          @onError={{onError}}
+        >
+          Click To Copy
+        </CopyButton>
+      </template>,
+    );
+
+    await click('.copy-btn');
+
+    state.text = '';
+    await rerender();
+
+    await click('.copy-btn');
+
+    assert.verifySteps(['copied old text', 'nothing to copy']);
+  });
+
+  test('cleared target is not copied', async function (assert) {
+    const state = new State();
+    state.target = '#url-text';
+
+    const onSuccess = (event: ClipboardJS.Event) => {
+      assert.step(`copied ${event.text}`);
+    };
+    const onError = () => {
+      assert.step('nothing to copy');
+    };
+
+    await render(
+      <template>
+        <input id="url-text" type="text" value="old value" />
+        <CopyButton
+          @target={{state.target}}
+          @onSuccess={{onSuccess}}
+          @onError={{onError}}
+        >
+          Click To Copy
+        </CopyButton>
+      </template>,
+    );
+
+    await click('.copy-btn');
+
+    state.target = undefined;
+    await rerender();
+
+    await click('.copy-btn');
+
+    assert.verifySteps(['copied old value', 'nothing to copy']);
+  });
+
+  test('attributes set on the button itself are kept', async function (assert) {
+    const state = new State();
+
+    await render(
+      <template>
+        <button
+          type="button"
+          data-clipboard-text="text"
+          {{clipboard action=state.action}}
+        >
+          Click To Copy
+        </button>
+      </template>,
+    );
+
+    state.action = 'cut';
+    await rerender();
+
+    assert.dom('button').hasAttribute('data-clipboard-action', 'cut');
+    assert.dom('button').hasAttribute('data-clipboard-text', 'text');
   });
 
   test('dynamic text', async function (assert) {
