@@ -28,13 +28,15 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
+      # No registry-url: the .npmrc token line it writes breaks OIDC publishing.
+      # publishConfig.registry in package.json already points at npmjs.
       - uses: actions/setup-node@v7
         with:
           node-version-file: 'package.json'
-          registry-url: 'https://registry.npmjs.org'
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: Publish to NPM
         run: NPM_CONFIG_PROVENANCE=true pnpm release-plan publish
         env:
           GITHUB_AUTH: ${{ secrets.GITHUB_TOKEN }}
+          NPM_CONFIG_LOGLEVEL: verbose
