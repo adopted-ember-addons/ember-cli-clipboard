@@ -28,7 +28,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
-      # No registry-url: the .npmrc token line it writes breaks OIDC publishing.
+      # No registry-url: without its .npmrc token line, a failed OIDC exchange
+      # fails with ENEEDAUTH instead of a misleading 404 on the upload.
       # publishConfig.registry in package.json already points at npmjs.
       - uses: actions/setup-node@v7
         with:
@@ -39,4 +40,3 @@ jobs:
         run: NPM_CONFIG_PROVENANCE=true pnpm release-plan publish
         env:
           GITHUB_AUTH: ${{ secrets.GITHUB_TOKEN }}
-          NPM_CONFIG_LOGLEVEL: verbose
