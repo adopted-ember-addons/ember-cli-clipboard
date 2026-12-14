@@ -2,6 +2,17 @@
 
 ## Release (2026-12-14)
 
+* @adopted-ember-addons/ember-cli-clipboard 1.0.3 (patch)
+
+#### :house: Internal
+* `@adopted-ember-addons/ember-cli-clipboard`
+  * [#47](https://github.com/adopted-ember-addons/ember-cli-clipboard/pull/47) ci(publish): stop logging npm at verbose level ([@josephdsumner](https://github.com/josephdsumner))
+
+#### Committers: 1
+- Joseph Sumner Temple ([@josephdsumner](https://github.com/josephdsumner))
+
+## Release (2026-12-14)
+
 * @adopted-ember-addons/ember-cli-clipboard 1.0.2 (patch)
 
 #### :house: Internal
