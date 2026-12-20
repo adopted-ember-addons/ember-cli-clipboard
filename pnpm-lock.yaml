@@ -41,7 +41,7 @@ importers:
         version: 5.4.2(@babel/core@7.29.20)(@glint/template@1.7.7)
       '@ember/test-waiters':
         specifier: ^4.1.1
-        version: 4.1.1(@babel/core@7.29.20)(@glint/template@1.7.7)
+        version: 4.1.2
       '@embroider/addon-dev':
         specifier: ^8.3.0
         version: 8.3.0(@glint/template@1.7.7)(rollup@4.62.0)
@@ -858,8 +858,8 @@ packages:
   '@ember/test-helpers@5.4.2':
     resolution: {integrity: sha512-ZT++x8DbixXgvxO00J064rzNcsn9WycMPisNvee6dg9u6G4Z1yx0Hc8HqUFBJP7NyxVKZCokHlRWRQuz9S6wvQ==}
 
-  '@ember/test-waiters@4.1.1':
-    resolution: {integrity: sha512-HbK70JYCDJcGI0CrwcbjeL2QHAn0HLwa3oGep7mr6l/yO95U7JYA8VN+/9VTsWJTmKueLtWayUqEmGS3a3mVOg==}
+  '@ember/test-waiters@4.1.2':
+    resolution: {integrity: sha512-zJwFaHLHjJn6mKoXYVM1SEyMT+U1JpaaSKg3JBmxHJwiIoJRI5djJ/CE33Z7N09mk5JfXd2xdhbd9LBWdlvAzg==}
 
   '@embroider/addon-dev@8.3.0':
     resolution: {integrity: sha512-bALsA433TUnRuPRCJHiOR9RHvzixQI3MdP03r7pQEaAoWu2ONNlWL8wSIPtJ5HxVt/jiP/5wNqP+HlDDZSZd+g==}
@@ -6692,7 +6692,7 @@ snapshots:
 
   '@ember/test-helpers@5.4.2(@babel/core@7.29.20)(@glint/template@1.7.7)':
     dependencies:
-      '@ember/test-waiters': 4.1.1(@babel/core@7.29.20)(@glint/template@1.7.7)
+      '@ember/test-waiters': 4.1.2
       '@embroider/addon-shim': 1.10.3
       '@embroider/macros': 1.21.4(@babel/core@7.29.20)(@glint/template@1.7.7)
       '@simple-dom/interface': 1.4.0
@@ -6703,13 +6703,10 @@ snapshots:
       - '@glint/template'
       - supports-color
 
-  '@ember/test-waiters@4.1.1(@babel/core@7.29.20)(@glint/template@1.7.7)':
+  '@ember/test-waiters@4.1.2':
     dependencies:
       '@embroider/addon-shim': 1.10.3
-      '@embroider/macros': 1.21.4(@babel/core@7.29.20)(@glint/template@1.7.7)
     transitivePeerDependencies:
-      - '@babel/core'
-      - '@glint/template'
       - supports-color
 
   '@embroider/addon-dev@8.3.0(@glint/template@1.7.7)(rollup@4.62.0)':
