@@ -34,8 +34,8 @@ importers:
         specifier: ^2.0.0
         version: 2.1.0
       '@ember/library-tsconfig':
-        specifier: ^2.0.0
-        version: 2.0.0
+        specifier: ^3.0.0
+        version: 3.0.0
       '@ember/test-helpers':
         specifier: ^5.4.2
         version: 5.4.2(@babel/core@7.29.20)(@glint/template@1.7.7)
@@ -852,8 +852,8 @@ packages:
   '@ember/app-tsconfig@2.1.0':
     resolution: {integrity: sha512-s44smHIQVM2Ews1+bIAwqibVF6OHsw3/G14xV0DA0/GchVolqTG/Kfzqn/jZnU4zlXPEndJdTpn+PFEsuFs7mg==}
 
-  '@ember/library-tsconfig@2.0.0':
-    resolution: {integrity: sha512-DTGt9TYZ3bhObUviQXx4C0v46oWM7HsRrUTbgONw2QBhJVHlmXA89uXenlvuqVrCQkA0g5kz7wwyOlcjIZ8h0w==}
+  '@ember/library-tsconfig@3.0.0':
+    resolution: {integrity: sha512-2o4D+YB0efPe8HJJlaC303qx8dWH2khcKe5ctp4fMCfqP9EibNnyWScNb2MkaFjEqrdRXqTVK+lGHXOoM70omw==}
 
   '@ember/test-helpers@5.4.2':
     resolution: {integrity: sha512-ZT++x8DbixXgvxO00J064rzNcsn9WycMPisNvee6dg9u6G4Z1yx0Hc8HqUFBJP7NyxVKZCokHlRWRQuz9S6wvQ==}
@@ -6630,7 +6630,7 @@ snapshots:
 
   '@ember/app-tsconfig@2.1.0': {}
 
-  '@ember/library-tsconfig@2.0.0': {}
+  '@ember/library-tsconfig@3.0.0': {}
 
   '@ember/test-helpers@5.4.2(@babel/core@7.29.20)(@glint/template@1.7.7)':
     dependencies:
