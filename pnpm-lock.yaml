@@ -38,7 +38,7 @@ importers:
         version: 2.0.0
       '@ember/test-helpers':
         specifier: ^5.4.2
-        version: 5.4.2(@babel/core@7.29.20)(@glint/template@1.7.7)
+        version: 5.8.1(@babel/core@7.29.20)
       '@ember/test-waiters':
         specifier: ^4.1.1
         version: 4.1.2
@@ -92,7 +92,7 @@ importers:
         version: 9.1.0
       ember-qunit:
         specifier: ^9.0.4
-        version: 9.2.1(@ember/test-helpers@5.4.2(@babel/core@7.29.20)(@glint/template@1.7.7))(qunit@2.26.0)
+        version: 9.2.1(@ember/test-helpers@5.8.1(@babel/core@7.29.20))(qunit@2.26.0)
       ember-source:
         specifier: ^7.0.0
         version: 7.0.0(@glimmer/component@2.1.1)
@@ -855,8 +855,8 @@ packages:
   '@ember/library-tsconfig@2.0.0':
     resolution: {integrity: sha512-DTGt9TYZ3bhObUviQXx4C0v46oWM7HsRrUTbgONw2QBhJVHlmXA89uXenlvuqVrCQkA0g5kz7wwyOlcjIZ8h0w==}
 
-  '@ember/test-helpers@5.4.2':
-    resolution: {integrity: sha512-ZT++x8DbixXgvxO00J064rzNcsn9WycMPisNvee6dg9u6G4Z1yx0Hc8HqUFBJP7NyxVKZCokHlRWRQuz9S6wvQ==}
+  '@ember/test-helpers@5.8.1':
+    resolution: {integrity: sha512-Evows+qT/hbqPOT/LehKgNc7miVnMoHz84haOOnsr8iAK3MT+CCVUcpJ8BgHMr8GPn1HFtHt++Y296Bj0myoyQ==}
 
   '@ember/test-waiters@4.1.2':
     resolution: {integrity: sha512-zJwFaHLHjJn6mKoXYVM1SEyMT+U1JpaaSKg3JBmxHJwiIoJRI5djJ/CE33Z7N09mk5JfXd2xdhbd9LBWdlvAzg==}
@@ -6632,17 +6632,15 @@ snapshots:
 
   '@ember/library-tsconfig@2.0.0': {}
 
-  '@ember/test-helpers@5.4.2(@babel/core@7.29.20)(@glint/template@1.7.7)':
+  '@ember/test-helpers@5.8.1(@babel/core@7.29.20)':
     dependencies:
       '@ember/test-waiters': 4.1.2
       '@embroider/addon-shim': 1.10.3
-      '@embroider/macros': 1.21.4(@babel/core@7.29.20)(@glint/template@1.7.7)
       '@simple-dom/interface': 1.4.0
       decorator-transforms: 2.4.0(@babel/core@7.29.20)
       dom-element-descriptors: 0.5.1
     transitivePeerDependencies:
       - '@babel/core'
-      - '@glint/template'
       - supports-color
 
   '@ember/test-waiters@4.1.2':
@@ -8764,9 +8762,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  ember-qunit@9.2.1(@ember/test-helpers@5.4.2(@babel/core@7.29.20)(@glint/template@1.7.7))(qunit@2.26.0):
+  ember-qunit@9.2.1(@ember/test-helpers@5.8.1(@babel/core@7.29.20))(qunit@2.26.0):
     dependencies:
-      '@ember/test-helpers': 5.4.2(@babel/core@7.29.20)(@glint/template@1.7.7)
+      '@ember/test-helpers': 5.8.1(@babel/core@7.29.20)
       '@embroider/addon-shim': 1.10.3
       qunit: 2.26.0
       qunit-theme-ember: 1.0.0
